@@ -1,9 +1,17 @@
 services:
   traefik:
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     command:
       - --api.dashboard=true
       - --log.level=INFO
       - --accesslog=true
+      - --accesslog.format=json
+      - --accesslog.fields.names.ClientHost=drop
+      - --accesslog.fields.names.ClientAddr=drop
       - --providers.docker.network=proxy
       - --providers.docker.exposedByDefault=false
       - --entrypoints.web.address=:80
@@ -15,6 +23,12 @@ services:
       - --certificatesresolvers.myresolver.acme.email=${CERT_MAIL}
       - --certificatesresolvers.myresolver.acme.tlschallenge=true
       - --certificatesresolvers.myresolver.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.cpbresolver.acme.dnschallenge=true
+      - --certificatesresolvers.cpbresolver.acme.dnschallenge.provider=cloudflare
+      - --certificatesresolvers.cpbresolver.acme.dnschallenge.resolvers=1.1.1.1:53,1.0.0.1:53
+      - --certificatesresolvers.cpbresolver.acme.dnschallenge.delayBeforeCheck=20
+      - --certificatesresolvers.cpbresolver.acme.email=${CERT_MAIL}
+      - --certificatesresolvers.cpbresolver.acme.storage=/letsencrypt/acme-cpb.json
     labels:
       - traefik.enable=${DASHBOARD_ENABLED}
       - traefik.http.routers.dashboard.rule=Host(`${DASHBOARD_DOMAIN}`)
