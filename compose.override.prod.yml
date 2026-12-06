@@ -29,6 +29,10 @@ services:
       - --certificatesresolvers.cpbresolver.acme.dnschallenge.delayBeforeCheck=20
       - --certificatesresolvers.cpbresolver.acme.email=${CERT_MAIL}
       - --certificatesresolvers.cpbresolver.acme.storage=/letsencrypt/acme-cpb.json
+      - --providers.file.filename=/etc/traefik/dynamic.yml
+      - --entrypoints.websecure.http.middlewares=hsts@file
+    volumes:
+      - ./dynamic.yml:/etc/traefik/dynamic.yml:ro
     labels:
       - traefik.enable=${DASHBOARD_ENABLED}
       - traefik.http.routers.dashboard.rule=Host(`${DASHBOARD_DOMAIN}`)

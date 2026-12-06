@@ -1,0 +1,6 @@
+# Applied to every router on websecure (see compose.override.prod.yml), including basic-auth 401s.
+http:
+  middlewares:
+    hsts:
+      headers:
+        stsSeconds: 31536000
