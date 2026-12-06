@@ -26,7 +26,7 @@ services:
       - --certificatesresolvers.cpbresolver.acme.dnschallenge=true
       - --certificatesresolvers.cpbresolver.acme.dnschallenge.provider=cloudflare
       - --certificatesresolvers.cpbresolver.acme.dnschallenge.resolvers=1.1.1.1:53,1.0.0.1:53
-      - --certificatesresolvers.cpbresolver.acme.dnschallenge.delayBeforeCheck=20
+      - --certificatesresolvers.cpbresolver.acme.dnschallenge.propagation.delayBeforeChecks=20
       - --certificatesresolvers.cpbresolver.acme.email=${CERT_MAIL}
       - --certificatesresolvers.cpbresolver.acme.storage=/letsencrypt/acme-cpb.json
       - --providers.file.filename=/etc/traefik/dynamic.yml
